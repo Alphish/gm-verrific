@@ -35,3 +35,23 @@ VerrificException.test_no_algorithm = function(_test) {
         $"The test {_test} has not been setup with any algorithm."
         );
 }
+
+/// @desc Creates a Verrific incomplete session exception, thrown when marking a session as ready before it's fully set up.
+/// @arg {String} entity                The entity that hasn't been set up.
+/// @returns {Struct.VerrificException}
+VerrificException.session_incomplete = function(_entity) {
+    return new VerrificException(
+        nameof(session_incomplete),
+        $"The test session cannot be marked as ready, because its {_entity} hasn't been set up."
+        );
+}
+
+/// @desc Creates a Verrific session not ready exception, thrown when attempting to run the session before it's marked as ready.
+/// @returns {Struct.VerrificException}
+VerrificException.session_not_ready = function() {
+    return new VerrificException(
+        nameof(session_not_ready),
+        $"The test session cannot be ran before being marked as ready."
+        );
+}
+

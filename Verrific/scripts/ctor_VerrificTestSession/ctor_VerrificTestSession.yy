@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_VerrificTestSession",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_VerrificTestSession",
+  "parent":{
+    "name":"Sessions",
+    "path":"folders/_Packages/Alphish/Verrific/Sessions.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
