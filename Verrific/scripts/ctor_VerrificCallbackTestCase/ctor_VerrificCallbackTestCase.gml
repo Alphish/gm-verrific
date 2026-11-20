@@ -7,9 +7,10 @@ function VerrificCallbackTestCase(_title, _callback, _context = undefined) : Ver
     test_algorithm = new VerrificTestCallbackAlgorithm(_callback, _context);
     
     /// @desc Prepares a test run instance suitable to manage the test execution.
+    /// @arg {Struct.VerrificTestNode} node     The test node to make the run for.
     /// @returns {Struct.VerrificTestRun}
-    static create_test_run = function() {
-        return new VerrificTestInstantRun(self);
+    static create_test_run = function(_node) {
+        return new VerrificTestInstantRun(_node);
     }
     
     /// @desc Creates a test instance with the callback as its test logic.

@@ -7,4 +7,16 @@ function VerrificTestItem(_title) constructor {
     /// @desc The title of the test item.
     /// @returns {String}
     title = _title
+    
+    /// @desc Yields the item typed as a test suite.
+    /// @returns {Struct.VerrificTestCase}
+    static as_test_case = function() {
+        return self;
+    }
+    
+    /// @desc Yields the item typed as a test suite.
+    /// @returns {Struct.VerrificTestSuite}
+    static as_suite = function() {
+        return self;
+    }
 }

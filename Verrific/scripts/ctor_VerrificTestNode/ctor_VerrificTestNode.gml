@@ -33,6 +33,10 @@ function VerrificTestNode(_item) constructor {
     /// @returns {Array<Struct.VerrificTestNode>}
     children = test_item.is_suite ? [] : undefined;
     
+    /// @desc The latest test run of this node.
+    /// @returns {Struct.VerrificTestRun}
+    test_run = undefined;
+    
     /// @desc Links the given test node to its test tree and parent.
     /// @arg {Struct.VerrificTestTree} tree         The tree the test node belongs to.
     /// @arg {Struct.VerrificTestNode} parent       The parent of the test node (undefined for the test tree root).
@@ -56,5 +60,34 @@ function VerrificTestNode(_item) constructor {
             array_push(parent.children, self);
         }
         return self;
+    }
+    
+    /// @desc Prepares a test run for the upcoming processing.
+    /// @returns {Struct.VerrificTestRun}
+    static prepare_test = function() {
+        if (test_item.is_suite)
+            return undefined;
+        
+        test_run = test_item.as_test_case().create_test_run(self);
+        return test_run;
+    }
+    
+    /// @desc Retrieves the next non-descendant node in the tree, if any.
+    /// @returns {Struct.VerrificTestNode}
+    static get_node_after = function() {
+        var _current_node = self;
+        while (!is_undefined(_current_node.parent)) {
+            var _parent = _current_node.parent;
+            if (_current_node.child_index + 1 < array_length(_parent.children))
+                return _parent.children[_current_node.child_index + 1];
+            else
+                _current_node = _current_node.parent;
+        }
+        return undefined;
+    }
+    
+    static get_index_after = function() {
+        var _node_after = get_node_after();
+        return !is_undefined(_node_after) ? _node_after.node_index : array_length(test_tree.all_nodes);
     }
 }
