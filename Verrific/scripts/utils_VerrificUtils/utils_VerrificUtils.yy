@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"utils_VerrificUtils",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"utils_VerrificUtils",
+  "parent":{
+    "name":"Verrific",
+    "path":"folders/_Packages/Alphish/Verrific.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

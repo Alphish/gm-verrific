@@ -58,6 +58,7 @@
     {"id":{"name":"ctor_VerrificTestSession","path":"scripts/ctor_VerrificTestSession/ctor_VerrificTestSession.yy",},},
     {"id":{"name":"ctor_VerrificTestSuite","path":"scripts/ctor_VerrificTestSuite/ctor_VerrificTestSuite.yy",},},
     {"id":{"name":"ctor_VerrificTestTree","path":"scripts/ctor_VerrificTestTree/ctor_VerrificTestTree.yy",},},
+    {"id":{"name":"utils_VerrificUtils","path":"scripts/utils_VerrificUtils/utils_VerrificUtils.yy",},},
   ],
   "resourceType":"GMProject",
   "resourceVersion":"2.0",
