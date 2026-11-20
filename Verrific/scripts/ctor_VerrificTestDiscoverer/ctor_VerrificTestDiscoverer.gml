@@ -18,9 +18,9 @@ function VerrificTestDiscoverer(_root) constructor {
     /// @ignore
     processed_depth = -1;
     
-    /// @desc The status of the test discovery - true if completed, false if not.
+    /// @desc Indicates whether the discovery has been completed or not.
     /// @returns {Bool}
-    status = false;
+    is_completed = false;
     
     /// @desc The test tree once discovered, or undefined if it's still in progress.
     /// @returns {Struct.VerrificTestTree}
@@ -43,7 +43,7 @@ function VerrificTestDiscoverer(_root) constructor {
     /// @desc Processes the next test item. Returns whether the discovery has finished (true) or not (false).
     /// @returns {Bool}
     static process_step = function() {
-        if (status)
+        if (is_completed)
             return true;
         
         var _suite_node = processed_suites[processed_depth];
@@ -88,15 +88,9 @@ function VerrificTestDiscoverer(_root) constructor {
         if (processed_depth >= 0)
             return false;
         
-        status = true;
+        is_completed = true;
         result = test_tree;
         return true;
-    }
-    
-    /// @desc Indicates whether the test discovery has finished.
-    /// @returns {Bool}
-    static is_finished = function() {
-        return status;
     }
     
     /// @ignore

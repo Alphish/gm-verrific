@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_VerrificSessionSimpleProcessor",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_VerrificSessionSimpleProcessor",
+  "parent":{
+    "name":"Processing",
+    "path":"folders/_Packages/Alphish/Verrific/Sessions/Processing.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

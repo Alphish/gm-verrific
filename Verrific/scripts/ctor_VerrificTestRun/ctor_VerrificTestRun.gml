@@ -1,9 +1,13 @@
 /// @desc A test run managing the test execution and reporting the results.
-/// @arg {Struct.VerrificTestCase} case     The test case the run has been made for.
-function VerrificTestRun(_case) constructor {
-    /// @desc The test case the run has been made for.
+/// @arg {Struct.VerrificTestNode} node     The test node the run has been made for.
+function VerrificTestRun(_node) constructor {
+    /// @desc The test node the run has been made for.
+    /// @returns {Struct.VerrificTestNode}
+    test_node = _node;
+    
+    /// @desc The test case being verified.
     /// @returns {Struct.VerrificTestCase}
-    test_case = _case;
+    test_case = _node.test_item.as_test_case();
     
     /// @desc The test managed by the run.
     /// @returns {Struct.VerrificTest}
@@ -13,9 +17,9 @@ function VerrificTestRun(_case) constructor {
     /// @returns {Struct.VerrificStatus}
     status = VerrificStatus.Scheduled;
     
-    /// @desc Indicates whether the run has ran the test to completion/failure.
+    /// @desc Indicates whether the run has ran the test to completion (success or failure).
     /// @returns {Bool}
-    is_done = false;
+    is_completed = false;
     
     /// @desc Indicates whether the run has been verified (by an assertion or specific confirmation).
     /// @returns {Bool}
@@ -51,26 +55,28 @@ function VerrificTestRun(_case) constructor {
     
     /// @desc Updates the run state after the latest processing step.
     static prepare_update = function() {
-        if (!is_undefined(error))
-            status = VerrificStatus.Crashed;
-        else if (!is_undefined(failures))
-            status = VerrificStatus.Failed;
-        else if (is_done)
-            status = is_verified ? VerrificStatus.Passed : VerrificStatus.Unverified;
-        else
-            status = VerrificStatus.Scheduled;
+        var _new_status = calculate_status();
+        if (status == _new_status)
+            return false;
+        
+        status = _new_status;
+        return true;
     }
     
-    /// @desc Handles an exception thrown during the test execution.
-    /// @arg {Any} exception        The received exception.
-    static handle_exception = function(_exception) {
-        record_error(_exception);
-    }
-    
-    /// @desc Indicates whether the test has finished.
-    /// @returns {Bool}
-    static is_finished = function() {
-        return status.is_final;
+    /// @ignore
+    static calculate_status = function() {
+        if (!is_undefined(error)) {
+            return VerrificStatus.Crashed;
+        } else if (is_completed) {
+            if (!is_undefined(failures))
+                return VerrificStatus.Failed;
+            else if (!is_verified)
+                return VerrificStatus.Unverified;
+            else
+                return VerrificStatus.Passed;
+        } else {
+            return VerrificStatus.Scheduled;
+        }
     }
     
     /// @desc Cleans up the test after completion/cancellation.

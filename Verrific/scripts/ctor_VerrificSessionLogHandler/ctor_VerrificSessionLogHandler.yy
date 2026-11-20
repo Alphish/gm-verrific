@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_VerrificSessionLogHandler",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_VerrificSessionLogHandler",
+  "parent":{
+    "name":"Handling",
+    "path":"folders/_Packages/Alphish/Verrific/Sessions/Handling.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
