@@ -15,6 +15,7 @@
     {"$GMFolder":"","%Name":"Verrific","folderPath":"folders/_Packages/Alphish/Verrific.yy","name":"Verrific","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Definitions","folderPath":"folders/_Packages/Alphish/Verrific/Definitions.yy","name":"Definitions","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Hierarchy","folderPath":"folders/_Packages/Alphish/Verrific/Hierarchy.yy","name":"Hierarchy","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Runtime","folderPath":"folders/_Packages/Alphish/Verrific/Runtime.yy","name":"Runtime","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sessions","folderPath":"folders/_Packages/Alphish/Verrific/Sessions.yy","name":"Sessions","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Handling","folderPath":"folders/_Packages/Alphish/Verrific/Sessions/Handling.yy","name":"Handling","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Processing","folderPath":"folders/_Packages/Alphish/Verrific/Sessions/Processing.yy","name":"Processing","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -34,6 +35,7 @@
   "name":"Verrific",
   "resources":[
     {"id":{"name":"ctrl_Demo","path":"objects/ctrl_Demo/ctrl_Demo.yy",},},
+    {"id":{"name":"ctrl_VerrificSimpleRunner","path":"objects/ctrl_VerrificSimpleRunner/ctrl_VerrificSimpleRunner.yy",},},
     {"id":{"name":"rm_Demo","path":"rooms/rm_Demo/rm_Demo.yy",},},
     {"id":{"name":"ctor_VerrificAsserter","path":"scripts/ctor_VerrificAsserter/ctor_VerrificAsserter.yy",},},
     {"id":{"name":"ctor_VerrificCallbackTestCase","path":"scripts/ctor_VerrificCallbackTestCase/ctor_VerrificCallbackTestCase.yy",},},
