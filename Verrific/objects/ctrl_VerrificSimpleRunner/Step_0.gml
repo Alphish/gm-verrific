@@ -9,7 +9,7 @@ if (is_undefined(test_tree)) {
 }
 
 if (!test_session.is_ready) {
-    test_session.for_tree(test_tree).with_simple_processor().ready();
+    test_session.for_tree(test_tree).ready();
     return;
 }
 

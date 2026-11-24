@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_DogfoodTest",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_DogfoodTest",
+  "parent":{
+    "name":"Setup",
+    "path":"folders/Dogfooding/Setup.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
