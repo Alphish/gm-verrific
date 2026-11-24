@@ -39,6 +39,13 @@ function VerrificTestSession() constructor {
         return self;
     }
     
+    /// @desc Prepares a custom processor instance to process the session tests.
+    /// @returns {Struct.VerrificTestSession}
+    static with_processor_instance = function(_processor) {
+        processor = _processor;
+        return self;
+    }
+    
     /// @desc Marks the test session as ready. Throws an exception if either component has not been set up.
     /// @returns {Struct.VerrificTestSession}
     static ready = function() {

@@ -1,13 +1,14 @@
 /// @desc A test run managing the test execution and reporting the results.
 /// @arg {Struct.VerrificTestNode} node     The test node the run has been made for.
-function VerrificTestRun(_node) constructor {
+/// @arg {Struct.VerrificTestCase} case     The test case being verified.
+function VerrificTestRun(_node, _case) constructor {
     /// @desc The test node the run has been made for.
     /// @returns {Struct.VerrificTestNode}
     test_node = _node;
     
     /// @desc The test case being verified.
     /// @returns {Struct.VerrificTestCase}
-    test_case = _node.test_item.as_test_case();
+    test_case = _case;
     
     /// @desc The test managed by the run.
     /// @returns {Struct.VerrificTest}
@@ -43,7 +44,7 @@ function VerrificTestRun(_node) constructor {
     
     /// @desc Creates and prepares the test instance.
     static init = function() {
-        test = test_case.create_test(self);
+        test = test_case.create_test();
         test.init(self);
     }
     

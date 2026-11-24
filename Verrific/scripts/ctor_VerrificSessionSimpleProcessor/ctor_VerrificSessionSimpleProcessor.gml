@@ -86,10 +86,7 @@ function VerrificSessionSimpleProcessor(_session) : VerrificSessionProcessor(_se
     /// @ignore
     static process_test = function() {
         if (current_run.is_completed || !is_undefined(current_run.error)) {
-            current_run.cleanup();
-            session.handler.receive_result(current_run);
-            session.handler.leave_test(current_run.test_node);
-            current_run = undefined;
+            complete_test();
             return false;
         }
         
@@ -101,5 +98,13 @@ function VerrificSessionSimpleProcessor(_session) : VerrificSessionProcessor(_se
             current_run.prepare_update();
         }
         return false;
+    }
+    
+    /// @ignore
+    static complete_test = function() {
+        current_run.cleanup();
+        session.handler.receive_result(current_run);
+        session.handler.leave_test(current_run.test_node);
+        current_run = undefined;
     }
 }
