@@ -42,6 +42,7 @@
     {"id":{"name":"ctrl_VerrificSimpleRunner","path":"objects/ctrl_VerrificSimpleRunner/ctrl_VerrificSimpleRunner.yy",},},
     {"id":{"name":"ui_VerrificLogView","path":"objects/ui_VerrificLogView/ui_VerrificLogView.yy",},},
     {"id":{"name":"rm_Demo","path":"rooms/rm_Demo/rm_Demo.yy",},},
+    {"id":{"name":"ctor_DogfoodBasicsSuite","path":"scripts/ctor_DogfoodBasicsSuite/ctor_DogfoodBasicsSuite.yy",},},
     {"id":{"name":"ctor_DogfoodResultValidator","path":"scripts/ctor_DogfoodResultValidator/ctor_DogfoodResultValidator.yy",},},
     {"id":{"name":"ctor_DogfoodSession","path":"scripts/ctor_DogfoodSession/ctor_DogfoodSession.yy",},},
     {"id":{"name":"ctor_DogfoodSessionProcessor","path":"scripts/ctor_DogfoodSessionProcessor/ctor_DogfoodSessionProcessor.yy",},},
