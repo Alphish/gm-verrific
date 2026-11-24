@@ -58,15 +58,51 @@ function VerrificTest() constructor {
     // Assertions
     // ----------
     
+    /// @desc Confirms the given test run as verified. Useful when running the test without errors is itself being tested.
+    /// @returns {Bool}
     assert_confirm = function() {
         return asserter.assert_confirm(run);
     }
     
+    /// @desc Records a failure for the given test run. The failure may be given directly or as a generator method.
+    /// @arg {Any,Function} failure         The failure to record or its generator function/method.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     assert_fail = function(_failure, _failargs) {
         return asserter.assert_fail(run, _failure, _failargs);
     }
     
+    /// @desc Checks the given condition and passes the assertion if it's true, or records a failure otherwise.
+    /// @arg {Bool} condition               The condition to check.
+    /// @arg {Any,Function} [onfailure]     The failure to record when the condition isn't met, or its generator.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
     assert_that = function(_condition, _onfailure, _failargs) {
         return asserter.assert_that(run, _condition, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is undefined.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_undefined = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_undefined(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value has a non-nullish value.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_defined = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_defined(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that a received value is equal to the expected value.
+    /// @arg {Any} actual                   The received value to compare.
+    /// @arg {Any} expected                 The expected value.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_equal = function(_actual, _expected, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_equal(run, _actual, _expected, _onfailure, _failargs);
     }
 }
