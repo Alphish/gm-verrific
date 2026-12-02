@@ -21,4 +21,14 @@ function DogfoodTestSuite(_title) : VerrificTestSuite(_title) constructor {
         _case.result_validator = _validator;
         return _validator;
     }
+    
+    /// @desc Creates and adds a new callback-based test case, to be processed without result validation.
+    /// @arg {String} title                     The title of the newly created test case.
+    /// @arg {Function} callback                The callback to execute in the test.
+    /// @returns {Struct.VerrificTestCase}
+    static create_direct_case = function(_title, _callback) {
+        var _case = create_case(_title, _callback);
+        _case.result_validator = undefined;
+        return _case;
+    }
 }
