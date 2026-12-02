@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_DogfoodDiscoverySuite",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_DogfoodDiscoverySuite",
+  "parent":{
+    "name":"Dogfooding",
+    "path":"folders/Dogfooding.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

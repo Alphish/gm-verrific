@@ -1,4 +1,4 @@
-function DogfoodBasicsSuite() : DogfoodTestSuite("Basic test outcomes") constructor {
+function DogfoodBasicsSuite(_title) : DogfoodTestSuite(_title) constructor {
     // -----------
     // Non-failing
     // -----------
