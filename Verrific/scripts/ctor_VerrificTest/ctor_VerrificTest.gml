@@ -68,7 +68,7 @@ function VerrificTest() constructor {
     /// @arg {Any,Function} failure         The failure to record or its generator function/method.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
     /// @returns {Bool}
-    assert_fail = function(_failure, _failargs) {
+    assert_fail = function(_failure, _failargs = undefined) {
         return asserter.assert_fail(run, _failure, _failargs);
     }
     
@@ -76,7 +76,7 @@ function VerrificTest() constructor {
     /// @arg {Bool} condition               The condition to check.
     /// @arg {Any,Function} [onfailure]     The failure to record when the condition isn't met, or its generator.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
-    assert_that = function(_condition, _onfailure, _failargs) {
+    assert_that = function(_condition, _onfailure, _failargs = undefined) {
         return asserter.assert_that(run, _condition, _onfailure, _failargs);
     }
     
@@ -93,7 +93,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
-    static assert_is_defined = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+    static assert_is_defined = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_defined(run, _value, _onfailure, _failargs);
     }
     

@@ -14,7 +14,8 @@
     {"$GMFolder":"","%Name":"Alphish","folderPath":"folders/_Packages/Alphish.yy","name":"Alphish","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Verrific","folderPath":"folders/_Packages/Alphish/Verrific.yy","name":"Verrific","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Definitions","folderPath":"folders/_Packages/Alphish/Verrific/Definitions.yy","name":"Definitions","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Hierarchy","folderPath":"folders/_Packages/Alphish/Verrific/Hierarchy.yy","name":"Hierarchy","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Cases","folderPath":"folders/_Packages/Alphish/Verrific/Definitions/Cases.yy","name":"Cases","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"Suites","folderPath":"folders/_Packages/Alphish/Verrific/Definitions/Suites.yy","name":"Suites","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Runtime","folderPath":"folders/_Packages/Alphish/Verrific/Runtime.yy","name":"Runtime","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Sessions","folderPath":"folders/_Packages/Alphish/Verrific/Sessions.yy","name":"Sessions","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Handling","folderPath":"folders/_Packages/Alphish/Verrific/Sessions/Handling.yy","name":"Handling","resourceType":"GMFolder","resourceVersion":"2.0",},
@@ -34,7 +35,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.1.0.27",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Verrific",
   "resources":[

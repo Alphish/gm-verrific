@@ -31,9 +31,10 @@ function VerrificTestSuite(_title) : VerrificTestItem(_title) constructor {
     
     /// @desc Creates and adds a new test suite with the given title.
     /// @arg {String} title                     The title of the newly created suite.
+    /// @arg {Function} [type]                  The constructor of the suite to create.
     /// @returns {Struct.VerrificTestSuite}
-    static add_suite = function(_title) {
-        var _suite = new VerrificTestSuite(_title);
+    static create_suite = function(_title, _type = VerrificTestSuite) {
+        var _suite = new _type(_title);
         return add_item(_suite);
     }
     
@@ -42,7 +43,7 @@ function VerrificTestSuite(_title) : VerrificTestItem(_title) constructor {
     /// @arg {Function} callback                The callback to execute in the test.
     /// @arg {Any} [context]                    The context the callback will be executed from; test instance by default.
     /// @returns {Struct.VerrificTestCase}
-    static add_case = function(_title, _callback, _context = undefined) {
+    static create_case = function(_title, _callback, _context = undefined) {
         var _case = new VerrificCallbackTestCase(_title, _callback, _context);
         return add_item(_case);
     }

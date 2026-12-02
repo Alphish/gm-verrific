@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"ctor_VerrificTestDiscoverer",
   "parent":{
-    "name":"Hierarchy",
-    "path":"folders/_Packages/Alphish/Verrific/Hierarchy.yy",
+    "name":"Definitions",
+    "path":"folders/_Packages/Alphish/Verrific/Definitions.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

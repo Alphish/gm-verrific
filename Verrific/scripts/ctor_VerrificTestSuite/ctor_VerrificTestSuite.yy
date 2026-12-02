@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"ctor_VerrificTestSuite",
   "parent":{
-    "name":"Definitions",
-    "path":"folders/_Packages/Alphish/Verrific/Definitions.yy",
+    "name":"Suites",
+    "path":"folders/_Packages/Alphish/Verrific/Definitions/Suites.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
