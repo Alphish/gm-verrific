@@ -1,6 +1,7 @@
 /// @desc A test case to potentially execute.
 /// @arg {String} title     The title of the test case.
 function VerrificTestCase(_title) : VerrificTestItem(_title) constructor {
+    
     /// @desc Prepares a test run instance suitable to manage the test execution.
     /// @arg {Struct.VerrificTestNode} node     The test node to make the run for.
     /// @returns {Struct.VerrificTestRun}

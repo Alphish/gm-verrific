@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_ExampleMethodTests",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_ExampleMethodTests",
+  "parent":{
+    "name":"Dogfooding",
+    "path":"folders/Dogfooding.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"ctor_VerrificCallbackTestCase",
   "parent":{
-    "name":"Definitions",
-    "path":"folders/_Packages/Alphish/Verrific/Definitions.yy",
+    "name":"Cases",
+    "path":"folders/_Packages/Alphish/Verrific/Definitions/Cases.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

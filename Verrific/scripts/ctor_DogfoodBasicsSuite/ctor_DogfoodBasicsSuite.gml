@@ -1,9 +1,9 @@
-function DogfoodBasicsSuite() : DogfoodTestSuite("Basic test outcomes") constructor {
+function DogfoodBasicsSuite(_title) : DogfoodTestSuite(_title) constructor {
     // -----------
     // Non-failing
     // -----------
     
-    with (add_suite("Non-failing tests")) {
+    with (create_suite("Non-failing tests")) {
         when_case_processed("assert_that(2 + 2 == 4) test should pass", function(_test) {
             assert_that(2 + 2 == 4);
         }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
@@ -21,7 +21,7 @@ function DogfoodBasicsSuite() : DogfoodTestSuite("Basic test outcomes") construc
     // Direct failures
     // ---------------
     
-    with (add_suite("Direct failures")) {
+    with (create_suite("Direct failures")) {
         when_case_processed("asssert_fail(...) should yield the given message", function(_test) {
             assert_fail("A problem has been found.")
         }).then_expect_status(VerrificStatus.Failed).then_expect_failure("A problem has been found.");
@@ -52,7 +52,7 @@ function DogfoodBasicsSuite() : DogfoodTestSuite("Basic test outcomes") construc
     // Condition failures
     // ------------------
     
-    with (add_suite("Condition failures")) {
+    with (create_suite("Condition failures")) {
         when_case_processed("assert_that(2 + 2 == 5) test should fail with a generic message", function(_test) {
             assert_that(2 + 2 == 5);
         }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the assertion condition to be true, but it wasn't.");
@@ -72,7 +72,7 @@ function DogfoodBasicsSuite() : DogfoodTestSuite("Basic test outcomes") construc
     // Crashes
     // -------
     
-    with (add_suite("Crashes")) {
+    with (create_suite("Crashes")) {
         when_case_processed("Direct throw test should crash with the thrown error", function(_test) {
             throw "A critical error has occurred.";
         }).then_expect_status(VerrificStatus.Crashed).then_expect_no_failure().then_expect_error("A critical error has occurred.");

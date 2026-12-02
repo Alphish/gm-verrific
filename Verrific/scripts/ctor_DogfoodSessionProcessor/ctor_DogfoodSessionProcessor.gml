@@ -15,8 +15,8 @@ function DogfoodSessionProcessor(_session) : VerrificSessionSimpleProcessor(_ses
             _dogfood_run.error = _exception;
             _dogfood_run.prepare_update();
         }
-        session.handler.receive_result(_dogfood_run);
-        session.handler.leave_test(_dogfood_run.test_node);
+        session.handler.receive_result(_dogfood_run.output_run);
+        session.handler.leave_test(_dogfood_run.output_run.test_node);
         current_run = undefined;
     }
 }

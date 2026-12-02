@@ -1,5 +1,9 @@
 /// @desc A test instance executing the test logic.
 function VerrificTest() constructor {
+    /// @desc Names the test subject used in test method descriptions.
+    /// @returns {String}
+    static test_subject = "Test subject";
+    
     /// @desc The asserter checking test outputs.
     /// @returns {Struct.VerrificAsserter}
     asserter = VerrificAsserter.instance;
@@ -54,6 +58,22 @@ function VerrificTest() constructor {
         return run.test_case.title;
     }
     
+    // ------------
+    // Test methods
+    // ------------
+    
+    static add_test_method = function(_mtd) {
+        var _static = static_get(self);
+        _static[$ "available_test_methods"] ??= [];
+        array_push(_static.available_test_methods, _mtd);
+        return _mtd;
+    }
+    
+    static Fact = function(_callback = undefined) {
+        var _fact = new VerrificFact(_callback);
+        return add_test_method(_fact);
+    }
+    
     // ----------
     // Assertions
     // ----------
@@ -68,7 +88,7 @@ function VerrificTest() constructor {
     /// @arg {Any,Function} failure         The failure to record or its generator function/method.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
     /// @returns {Bool}
-    assert_fail = function(_failure, _failargs) {
+    assert_fail = function(_failure, _failargs = undefined) {
         return asserter.assert_fail(run, _failure, _failargs);
     }
     
@@ -76,7 +96,7 @@ function VerrificTest() constructor {
     /// @arg {Bool} condition               The condition to check.
     /// @arg {Any,Function} [onfailure]     The failure to record when the condition isn't met, or its generator.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
-    assert_that = function(_condition, _onfailure, _failargs) {
+    assert_that = function(_condition, _onfailure, _failargs = undefined) {
         return asserter.assert_that(run, _condition, _onfailure, _failargs);
     }
     
@@ -93,8 +113,25 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
-    static assert_is_defined = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+    static assert_is_defined = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_defined(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is false. It's compared to the false value directly.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_false = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_false(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is true. It's compared to the true value directly.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_true = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_true(run, _value, _onfailure, _failargs);
     }
     
     /// @desc Asserts that a received value is equal to the expected value.

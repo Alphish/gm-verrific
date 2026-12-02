@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_VerrificTestMethod",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_VerrificTestMethod",
+  "parent":{
+    "name":"Methods",
+    "path":"folders/_Packages/Alphish/Verrific/Definitions/Methods.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
