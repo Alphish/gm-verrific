@@ -66,6 +66,24 @@ function VerrificAsserter() constructor {
         return assert_that(_run, !is_undefined(_value ?? undefined), _onfailure ?? "Expected the value to be non-nullish, but got {0} instead.", _failargs ?? [_value]);
     }
     
+    /// @desc Asserts that the given value is false. It's compared to the false value directly.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_false = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return assert_that(_run, _value == false, _onfailure ?? "Expected the value to equal false, but got {0} instead.", _failargs ?? [_value]);
+    }
+    
+    /// @desc Asserts that the given value is true. It's compared to the true value directly.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_true = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return assert_that(_run, _value == true, _onfailure ?? "Expected the value to equal true, but got {0} instead.", _failargs ?? [_value]);
+    }
+    
     // ------------
     // Match checks
     // ------------

@@ -117,6 +117,23 @@ function VerrificTest() constructor {
         return asserter.assert_is_defined(run, _value, _onfailure, _failargs);
     }
     
+    /// @desc Asserts that the given value is false. It's compared to the false value directly.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_false = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_false(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is true. It's compared to the true value directly.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_true = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_true(run, _value, _onfailure, _failargs);
+    }
+    
     /// @desc Asserts that a received value is equal to the expected value.
     /// @arg {Any} actual                   The received value to compare.
     /// @arg {Any} expected                 The expected value.
