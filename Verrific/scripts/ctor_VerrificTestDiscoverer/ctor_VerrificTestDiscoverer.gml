@@ -60,6 +60,19 @@ function VerrificTestDiscoverer(_root) constructor {
         }
     }
     
+    /// @desc Immediately discovers whatever remains of the test tree and returns the tree.
+    /// @returns {Struct.VerrificTestTree}
+    static discover_all = function() {
+        if (is_completed)
+            return result;
+        
+        if (processed_depth < 0)
+            init();
+        
+        while (!process_step()) {} 
+        return result;
+    }
+    
     /// @ignore
     static handle_test_item = function(_item, _parent) {
         var _node = new VerrificTestNode(_item).linked_to(test_tree, _parent);
