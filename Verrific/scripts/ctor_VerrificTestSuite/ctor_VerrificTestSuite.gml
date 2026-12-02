@@ -38,6 +38,16 @@ function VerrificTestSuite(_title) : VerrificTestItem(_title) constructor {
         return add_item(_suite);
     }
     
+    /// @desc Creates and adds a new method-based test suite from the given type.
+    /// @arg {Function} type                    The test type constructor.
+    /// @arg {String} [subject]                 The test subject description.
+    /// @arg {String} [title]                   The title of the test suite.
+    /// @returns {Struct.VerrificTestSuite}
+    static add_methods_from = function(_type, _subject, _title) {
+        var _suite = new VerrificTestMethodSuite(_type, _subject, _title);
+        return add_item(_suite);
+    }
+    
     /// @desc Creates and adds a new callback-based test case.
     /// @arg {String} title                     The title of the newly created test case.
     /// @arg {Function} callback                The callback to execute in the test.

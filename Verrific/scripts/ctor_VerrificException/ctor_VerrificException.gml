@@ -26,6 +26,13 @@ VerrificException.not_implemented = function(_context, _method) {
         );
 }
 
+/// @desc Creates a Verrific invalid operation exception, thrown when attempting an action invalid for the current state.
+/// @arg {String} message               The instance whose method was not implemented.
+/// @returns {Struct.VerrificException}
+VerrificException.invalid_operation = function(_message) {
+    return new VerrificException(nameof(invalid_operation), _message);
+}
+
 /// @desc Creates a Verrific no test algorithm exception, thrown from a test when it requires algorithm but has none.
 /// @arg {Struct.VerrificTest} test     The test with no algorithm setup.
 /// @returns {Struct.VerrificException}

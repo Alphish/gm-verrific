@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_VerrificTestMethodSuite",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_VerrificTestMethodSuite",
+  "parent":{
+    "name":"Suites",
+    "path":"folders/_Packages/Alphish/Verrific/Definitions/Suites.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

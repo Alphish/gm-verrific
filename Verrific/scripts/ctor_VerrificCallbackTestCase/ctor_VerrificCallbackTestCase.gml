@@ -6,6 +6,17 @@ function VerrificCallbackTestCase(_title, _callback, _context = undefined) : Ver
     /// @ignore
     test_algorithm = new VerrificTestCallbackAlgorithm(_callback, _context);
     
+    /// @ignore
+    test_type = VerrificTest;
+    
+    /// @desc Links the test type to construct the test instance with.
+    /// @arg {Function} type                    The test type constructor.
+    /// @returns {Struct.VerrificCallbackTestCase}
+    static with_test_type = function(_type) {
+        test_type = _type;
+        return self;
+    }
+    
     /// @desc Prepares a test run instance suitable to manage the test execution.
     /// @arg {Struct.VerrificTestNode} node     The test node to make the run for.
     /// @returns {Struct.VerrificTestRun}
@@ -16,6 +27,7 @@ function VerrificCallbackTestCase(_title, _callback, _context = undefined) : Ver
     /// @desc Creates a test instance with the callback as its test logic.
     /// @returns {Struct.VerrificTest}
     static create_test = function() {
-        return new VerrificTest().with_algorithm(test_algorithm);
+        var _test = new test_type();
+        return _test.with_algorithm(test_algorithm);
     }
 }

@@ -1,5 +1,9 @@
 /// @desc A test instance executing the test logic.
 function VerrificTest() constructor {
+    /// @desc Names the test subject used in test method descriptions.
+    /// @returns {String}
+    static test_subject = "Test subject";
+    
     /// @desc The asserter checking test outputs.
     /// @returns {Struct.VerrificAsserter}
     asserter = VerrificAsserter.instance;
@@ -52,6 +56,22 @@ function VerrificTest() constructor {
             return "<no run linked>";
         
         return run.test_case.title;
+    }
+    
+    // ------------
+    // Test methods
+    // ------------
+    
+    static add_test_method = function(_mtd) {
+        var _static = static_get(self);
+        _static[$ "available_test_methods"] ??= [];
+        array_push(_static.available_test_methods, _mtd);
+        return _mtd;
+    }
+    
+    static Fact = function(_callback = undefined) {
+        var _fact = new VerrificFact(_callback);
+        return add_test_method(_fact);
     }
     
     // ----------
