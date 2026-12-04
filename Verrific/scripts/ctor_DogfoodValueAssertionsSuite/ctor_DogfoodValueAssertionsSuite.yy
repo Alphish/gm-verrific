@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"ctor_DogfoodValueAssertionsSuite",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"ctor_DogfoodValueAssertionsSuite",
+  "parent":{
+    "name":"Assertions",
+    "path":"folders/Dogfooding/Assertions.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
