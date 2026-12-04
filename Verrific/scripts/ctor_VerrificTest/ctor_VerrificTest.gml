@@ -74,9 +74,11 @@ function VerrificTest() constructor {
         return add_test_method(_fact);
     }
     
-    // ----------
-    // Assertions
-    // ----------
+    // ----------------
+    // Basic assertions
+    // ----------------
+    
+    #region
     
     /// @desc Confirms the given test run as verified. Useful when running the test without errors is itself being tested.
     /// @returns {Bool}
@@ -100,12 +102,28 @@ function VerrificTest() constructor {
         return asserter.assert_that(run, _condition, _onfailure, _failargs);
     }
     
+    #endregion
+    
+    // ----------------
+    // Value assertions
+    // ----------------
+    
+    #region
+    
     /// @desc Asserts that the given value is undefined.
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
     static assert_is_undefined = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_undefined(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is the NULL pointer, distinct from undefined.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_null = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_null(run, _value, _onfailure, _failargs);
     }
     
     /// @desc Asserts that the given value has a non-nullish value.
@@ -134,6 +152,30 @@ function VerrificTest() constructor {
         return asserter.assert_is_true(run, _value, _onfailure, _failargs);
     }
     
+    /// @desc Asserts that the given value is noone.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_noone = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_noone(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is numeric NaN (not a number).
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_nan = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_nan(run, _value, _onfailure, _failargs);
+    }
+    
+    #endregion
+    
+    // ----------------
+    // Match assertions
+    // ----------------
+    
+    #region
+    
     /// @desc Asserts that a received value is equal to the expected value.
     /// @arg {Any} actual                   The received value to compare.
     /// @arg {Any} expected                 The expected value.
@@ -142,4 +184,6 @@ function VerrificTest() constructor {
     static assert_equal = function(_actual, _expected, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_equal(run, _actual, _expected, _onfailure, _failargs);
     }
+    
+    #endregion
 }
