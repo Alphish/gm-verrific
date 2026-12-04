@@ -29,7 +29,7 @@
     {"$GMFolder":"","%Name":"View","folderPath":"folders/_Packages/Alphish/Verrific/View.yy","name":"View","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Demo","folderPath":"folders/Demo.yy","name":"Demo","resourceType":"GMFolder","resourceVersion":"2.0",},
     {"$GMFolder":"","%Name":"Dogfooding","folderPath":"folders/Dogfooding.yy","name":"Dogfooding","resourceType":"GMFolder","resourceVersion":"2.0",},
-    {"$GMFolder":"","%Name":"Setup","folderPath":"folders/Dogfooding/Setup.yy","name":"Setup","resourceType":"GMFolder","resourceVersion":"2.0",},
+    {"$GMFolder":"","%Name":"_Setup","folderPath":"folders/Dogfooding/_Setup.yy","name":"_Setup","resourceType":"GMFolder","resourceVersion":"2.0",},
   ],
   "ForcedPrefabProjectReferences":[],
   "IncludedFiles":[],

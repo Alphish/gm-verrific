@@ -8,6 +8,10 @@ function DogfoodResultValidator() constructor {
     /// @returns {Array}
     expected_failures = undefined;
     
+    /// @desc The list of funcs checking the failures
+    /// @returns {Array}
+    expected_failure_funcs = undefined;
+    
     /// @desc The expected error entity to be thrown.
     /// @returns {Any}
     expected_error = undefined;
@@ -41,13 +45,16 @@ function DogfoodResultValidator() constructor {
     
     /// @desc Adds a failure to the list of expected failures.
     /// @arg {Any} failure                          The expected failure to be added.
+    /// @arg {Function} [func]                      The function to validate the failure with.
     /// @returns {Struct.DogfoodResultValidator}
-    static then_expect_failure = function(_failure) {
+    static then_expect_failure = function(_failure, _func = undefined) {
         if (!is_undefined(expected_failures) && array_length(expected_failures) == 0)
             throw $"then_expect_failure should not be chained on top of then_expect_no_failure call."
         
         expected_failures ??= [];
+        expected_failure_funcs ??= [];
         array_push(expected_failures, _failure);
+        array_push(expected_failure_funcs, _func);
         return self;
     }
     
@@ -75,9 +82,10 @@ function DogfoodResultValidator() constructor {
     /// @arg {Struct.DogfoodTest} test      The test instance performing the assertions.
     static validate = function(_test) {
         var _run = _test.run.inner_run;
+        var _matchargs = [undefined, undefined];
         
         if (!is_undefined(expected_status))
-            _test.assert_equal(_run.status, expected_status, "Expected the status to be {1}, but got {0} instead.");
+            _test.assert_equal(_run.status, expected_status, "Expected the status to be {0}, but got {1} instead.");
         
         if (!is_undefined(expected_failures)) {
             var _actual_failures = _run.failures ?? [];
@@ -86,7 +94,18 @@ function DogfoodResultValidator() constructor {
             for (var i = 0; i < _match_count; i++) {
                 var _actual = _actual_failures[i];
                 var _expected = expected_failures[i];
-                _test.assert_equal(_actual_failures[i], expected_failures[i], $"Expected the failure #{i} to be '{"{1}"}', but got '{"{0}"}' instead.");
+                var _matchfunc = expected_failure_funcs[i];
+                if (is_undefined(_matchfunc)) {
+                    _test.assert_equal(_actual_failures[i], _expected, $"Expected the failure #{i} to be '{"{0}"}', but got '{"{1}"}' instead.");
+                } else {
+                    _matchargs[0] = _expected;
+                    _matchargs[1] = _actual_failures[i];
+                    _test.assert_that(
+                        _matchfunc(_actual_failures[i], _expected),
+                        $"Expected the failure #{i} to match '{"{0}"}', but got '{"{1}"}' instead.",
+                        _matchargs
+                    );
+                }
             }
             
             for (var i = _match_count; i < array_length(expected_failures); i++) {
@@ -103,12 +122,12 @@ function DogfoodResultValidator() constructor {
         
         if (!is_undefined(expected_error)) {
             if (_test.assert_is_defined(_run.error, $"Received no error, while expecting the following: {expected_error}"))
-                _test.assert_equal(_run.error, expected_error, "Expected the error to be '{1}', but got '{0}' instead.");
+                _test.assert_equal(_run.error, expected_error, "Expected the error to be '{0}', but got '{1}' instead.");
         }
         
         if (!is_undefined(expected_error_message)) {
             if (_test.assert_that(is_struct(_run.error) && !is_undefined(_run.error[$ "message"]), $"Received no error mesage, while expecting the following: {expected_error_message}"))
-                _test.assert_equal(_run.error.message, expected_error_message, "Expected the error message to be '{1}', but got '{0}' instead.");
+                _test.assert_equal(_run.error.message, expected_error_message, "Expected the error message to be '{0}', but got '{1}' instead.");
         }
     }
 }
