@@ -145,6 +145,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_undefined = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, is_undefined(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "undefined");
     }
@@ -154,6 +155,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_null = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, _value == pointer_null) or record_value_failure(_run, _onfailure, _failargs, _value, "NULL pointer");
     }
@@ -163,6 +165,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_defined = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, !is_undefined(_value ?? undefined)) or record_value_failure(_run, _onfailure, _failargs, _value, "non-nullish");
     }
@@ -172,6 +175,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_false = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, _value == false) or record_value_failure(_run, _onfailure, _failargs, _value, "false");
     }
@@ -181,6 +185,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_true = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, _value == true) or record_value_failure(_run, _onfailure, _failargs, _value, "true");
     }
@@ -190,6 +195,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_noone = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, _value == noone) or record_value_failure(_run, _onfailure, _failargs, _value, "noone");
     }
@@ -199,6 +205,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_nan = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, is_numeric(_value) && is_nan(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "NaN (not a number)");
     }
@@ -217,6 +224,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} type                     The typeof to compare against.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_type = function(_run, _value, _type, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, typeof(_value) == _type) or record_value_failure(_run, _onfailure, _failargs, _value, _type);
     }
@@ -227,8 +235,21 @@ function VerrificAsserter() constructor {
     /// @arg {Function} ctor                The constructor the value should be an instance of.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_constructor_instance = function(_run, _value, _ctor, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, is_instanceof(_value, _ctor)) or record_value_failure(_run, _onfailure, _failargs ?? instanced_value_pair, _value, script_get_name(_ctor));
+    }
+    
+    /// @desc Asserts that the given value is an instance of the given object.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Function} object              The object the value should be an instance of.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_object_instance = function(_run, _value, _object, _onfailure = undefined, _failargs = undefined) {
+        var _check = is_handle(_value) && instance_exists(_value) && (_value.object_index == _object || object_is_ancestor(_value.object_index, _object));
+        return verify_that(_run, _check) or record_value_failure(_run, _onfailure, _failargs ?? instanced_value_pair, _value, object_get_name(_object));
     }
     
     #endregion
@@ -245,6 +266,7 @@ function VerrificAsserter() constructor {
     /// @arg {Any} expected                 The expected value.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_equal = function(_run, _actual, _expected, _onfailure = undefined, _failargs = undefined) {
         return verify_that(_run, _actual == _expected) or record_equality_failure(_run, _onfailure, _failargs, _actual, _expected);
     }

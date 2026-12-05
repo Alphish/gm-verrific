@@ -98,6 +98,7 @@ function VerrificTest() constructor {
     /// @arg {Bool} condition               The condition to check.
     /// @arg {Any,Function} [onfailure]     The failure to record when the condition isn't met, or its generator.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     assert_that = function(_condition, _onfailure, _failargs = undefined) {
         return asserter.assert_that(run, _condition, _onfailure, _failargs);
     }
@@ -114,6 +115,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_undefined = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_undefined(run, _value, _onfailure, _failargs);
     }
@@ -122,6 +124,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_null = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_null(run, _value, _onfailure, _failargs);
     }
@@ -131,6 +134,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_defined = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_defined(run, _value, _onfailure, _failargs);
     }
@@ -139,6 +143,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_false = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_false(run, _value, _onfailure, _failargs);
     }
@@ -148,6 +153,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_true = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_true(run, _value, _onfailure, _failargs);
     }
@@ -156,6 +162,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_noone = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_noone(run, _value, _onfailure, _failargs);
     }
@@ -164,6 +171,7 @@ function VerrificTest() constructor {
     /// @arg {Any} value                    The value to check.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_nan = function(_value, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_nan(run, _value, _onfailure, _failargs);
     }
@@ -181,6 +189,7 @@ function VerrificTest() constructor {
     /// @arg {Any} type                     The typeof to compare against.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_type = function(_value, _type, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_type(run, _value, _type, _onfailure, _failargs);
     }
@@ -190,8 +199,19 @@ function VerrificTest() constructor {
     /// @arg {Function} ctor                The constructor the value should be an instance of.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_is_constructor_instance = function(_value, _ctor, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_is_constructor_instance(run, _value, _ctor, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is an instance of the given object.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Function} object              The object the value should be an instance of.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_object_instance = function(_value, _object, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_object_instance(run, _value, _object, _onfailure, _failargs);
     }
     
     #endregion
@@ -207,6 +227,7 @@ function VerrificTest() constructor {
     /// @arg {Any} expected                 The expected value.
     /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
     /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
     static assert_equal = function(_actual, _expected, _onfailure = undefined, _failargs = undefined) {
         return asserter.assert_equal(run, _actual, _expected, _onfailure, _failargs);
     }
