@@ -55,6 +55,7 @@
     {"id":{"name":"ctor_DogfoodTest","path":"scripts/ctor_DogfoodTest/ctor_DogfoodTest.yy",},},
     {"id":{"name":"ctor_DogfoodTestRun","path":"scripts/ctor_DogfoodTestRun/ctor_DogfoodTestRun.yy",},},
     {"id":{"name":"ctor_DogfoodTestSuite","path":"scripts/ctor_DogfoodTestSuite/ctor_DogfoodTestSuite.yy",},},
+    {"id":{"name":"ctor_DogfoodTypeAssertionsSuite","path":"scripts/ctor_DogfoodTypeAssertionsSuite/ctor_DogfoodTypeAssertionsSuite.yy",},},
     {"id":{"name":"ctor_DogfoodValueAssertionsSuite","path":"scripts/ctor_DogfoodValueAssertionsSuite/ctor_DogfoodValueAssertionsSuite.yy",},},
     {"id":{"name":"ctor_ExampleMethodTests","path":"scripts/ctor_ExampleMethodTests/ctor_ExampleMethodTests.yy",},},
     {"id":{"name":"ctor_VerrificAsserter","path":"scripts/ctor_VerrificAsserter/ctor_VerrificAsserter.yy",},},
