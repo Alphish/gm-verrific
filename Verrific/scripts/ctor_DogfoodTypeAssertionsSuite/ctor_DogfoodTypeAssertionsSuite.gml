@@ -54,4 +54,50 @@ function DogfoodTypeAssertionsSuite(_title) : DogfoodTestSuite(_title) construct
             assert_is_constructor_instance("DogfoodCtorExample", DogfoodCtorExample);
         }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be DogfoodCtorExample, but got string", string_starts_with);
     }
+    
+    // -------------------------
+    // assert_is_object_instance
+    // -------------------------
+    
+    with (create_suite("assert_is_object_instance tests")) {
+        when_case_processed("assert_is_object_instance(<example inst>,<example obj>) should pass", function(_test) {
+            var _instance = instance_create_depth(0, 0, 0, obj_DogfoodObjExample);
+            assert_is_object_instance(_instance, obj_DogfoodObjExample);
+            instance_destroy(_instance);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_object_instance(<parent inst>,<parent obj>) should pass", function(_test) {
+            var _instance = instance_create_depth(0, 0, 0, obj_DogfoodObjParent);
+            assert_is_object_instance(_instance, obj_DogfoodObjParent);
+            instance_destroy(_instance);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_object_instance(<child inst>,<parent obj>) should pass", function(_test) {
+            var _instance = instance_create_depth(0, 0, 0, obj_DogfoodObjChild);
+            assert_is_object_instance(_instance, obj_DogfoodObjParent);
+            instance_destroy(_instance);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_object_instance(<parent inst>,<child obj>) should fail", function(_test) {
+            var _instance = instance_create_depth(0, 0, 0, obj_DogfoodObjParent);
+            assert_is_object_instance(_instance, obj_DogfoodObjChild);
+            instance_destroy(_instance);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be obj_DogfoodObjChild, but got obj_DogfoodObjParent instance", string_starts_with);
+        
+        when_case_processed("assert_is_object_instance(<parent inst>,<example obj>) should fail", function(_test) {
+            var _instance = instance_create_depth(0, 0, 0, obj_DogfoodObjParent);
+            assert_is_object_instance(_instance, obj_DogfoodObjExample);
+            instance_destroy(_instance);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be obj_DogfoodObjExample, but got obj_DogfoodObjParent instance", string_starts_with);
+        
+        when_case_processed("assert_is_object_instance(<destroyed inst>,<example obj>) should fail", function(_test) {
+            var _instance = instance_create_depth(0, 0, 0, obj_DogfoodObjExample);
+            instance_destroy(_instance);
+            assert_is_object_instance(_instance, obj_DogfoodObjExample);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be obj_DogfoodObjExample, but got ref ref instance", string_starts_with);
+        
+        when_case_processed("assert_is_object_instance(\"<example>\",<example obj>) should fail", function(_test) {
+            assert_is_object_instance("obj_DogfoodObjExample", obj_DogfoodObjExample);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be obj_DogfoodObjExample, but got string", string_starts_with);
+    }
 }

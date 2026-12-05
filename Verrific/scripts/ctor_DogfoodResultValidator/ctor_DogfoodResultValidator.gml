@@ -98,8 +98,8 @@ function DogfoodResultValidator() constructor {
                 if (is_undefined(_matchfunc)) {
                     _test.assert_equal(_actual_failures[i], _expected, $"Expected the failure #{i} to be '{"{1}"}', but got '{"{0}"}' instead.");
                 } else {
-                    _matchargs[0] = _expected;
-                    _matchargs[1] = _actual_failures[i];
+                    _matchargs[0] = _actual_failures[i];
+                    _matchargs[1] = _expected;
                     _test.assert_that(
                         _matchfunc(_actual_failures[i], _expected),
                         $"Expected the failure #{i} to match '{"{1}"}', but got '{"{0}"}' instead.",
