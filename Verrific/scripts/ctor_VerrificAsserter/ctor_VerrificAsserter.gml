@@ -221,6 +221,16 @@ function VerrificAsserter() constructor {
         return verify_that(_run, typeof(_value) == _type) or record_value_failure(_run, _onfailure, _failargs, _value, _type);
     }
     
+    /// @desc Asserts that the given value is an instance of the given constructor.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Function} ctor                The constructor the value should be an instance of.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_constructor_instance = function(_run, _value, _ctor, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_instanceof(_value, _ctor)) or record_value_failure(_run, _onfailure, _failargs ?? instanced_value_pair, _value, script_get_name(_ctor));
+    }
+    
     #endregion
     
     // ------------

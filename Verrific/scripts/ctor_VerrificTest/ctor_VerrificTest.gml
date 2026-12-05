@@ -185,6 +185,15 @@ function VerrificTest() constructor {
         return asserter.assert_is_type(run, _value, _type, _onfailure, _failargs);
     }
     
+    /// @desc Asserts that the given value is an instance of the given constructor.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Function} ctor                The constructor the value should be an instance of.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_constructor_instance = function(_value, _ctor, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_constructor_instance(run, _value, _ctor, _onfailure, _failargs);
+    }
+    
     #endregion
     
     // ----------------
