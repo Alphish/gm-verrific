@@ -85,7 +85,7 @@ function DogfoodResultValidator() constructor {
         var _matchargs = [undefined, undefined];
         
         if (!is_undefined(expected_status))
-            _test.assert_equal(_run.status, expected_status, "Expected the status to be {0}, but got {1} instead.");
+            _test.assert_equal(_run.status, expected_status, "Expected the status to be {1}, but got {0} instead.");
         
         if (!is_undefined(expected_failures)) {
             var _actual_failures = _run.failures ?? [];
@@ -96,13 +96,13 @@ function DogfoodResultValidator() constructor {
                 var _expected = expected_failures[i];
                 var _matchfunc = expected_failure_funcs[i];
                 if (is_undefined(_matchfunc)) {
-                    _test.assert_equal(_actual_failures[i], _expected, $"Expected the failure #{i} to be '{"{0}"}', but got '{"{1}"}' instead.");
+                    _test.assert_equal(_actual_failures[i], _expected, $"Expected the failure #{i} to be '{"{1}"}', but got '{"{0}"}' instead.");
                 } else {
                     _matchargs[0] = _expected;
                     _matchargs[1] = _actual_failures[i];
                     _test.assert_that(
                         _matchfunc(_actual_failures[i], _expected),
-                        $"Expected the failure #{i} to match '{"{0}"}', but got '{"{1}"}' instead.",
+                        $"Expected the failure #{i} to match '{"{1}"}', but got '{"{0}"}' instead.",
                         _matchargs
                     );
                 }

@@ -170,6 +170,23 @@ function VerrificTest() constructor {
     
     #endregion
     
+    // ---------------
+    // Type assertions
+    // ---------------
+    
+    #region 
+    
+    /// @desc Asserts that the given value is of the correct type (as found by typeof).
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any} type                     The typeof to compare against.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    static assert_is_type = function(_value, _type, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_type(run, _value, _type, _onfailure, _failargs);
+    }
+    
+    #endregion
+    
     // ----------------
     // Match assertions
     // ----------------
