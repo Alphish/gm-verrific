@@ -20,4 +20,38 @@ function DogfoodTypeAssertionsSuite(_title) : DogfoodTestSuite(_title) construct
             assert_is_type("Lorem", "number");
         }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be number, but got string Lorem instead.");
     }
+    
+    // ------------------------------
+    // assert_is_constructor_instance
+    // ------------------------------
+    
+    with (create_suite("assert_is_constructor_instance tests")) {
+        when_case_processed("assert_is_constructor_instance(new <example>(),<example>) should pass", function(_test) {
+            assert_is_constructor_instance(new DogfoodCtorExample(), DogfoodCtorExample);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_constructor_instance(new <parent>(),<parent>) should pass", function(_test) {
+            assert_is_constructor_instance(new DogfoodCtorParent(), DogfoodCtorParent);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_constructor_instance(new <child>(),<parent>) should pass", function(_test) {
+            assert_is_constructor_instance(new DogfoodCtorChild(), DogfoodCtorParent);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_constructor_instance(new <parent>(),<child>) should fail", function(_test) {
+            assert_is_constructor_instance(new DogfoodCtorParent(), DogfoodCtorChild);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be DogfoodCtorChild, but got DogfoodCtorParent struct", string_starts_with);
+        
+        when_case_processed("assert_is_constructor_instance(new <parent>(),<example>) should fail", function(_test) {
+            assert_is_constructor_instance(new DogfoodCtorParent(), DogfoodCtorExample);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be DogfoodCtorExample, but got DogfoodCtorParent struct", string_starts_with);
+        
+        when_case_processed("assert_is_constructor_instance({},<example>) should fail", function(_test) {
+            assert_is_constructor_instance({}, DogfoodCtorExample);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be DogfoodCtorExample, but got struct", string_starts_with);
+        
+        when_case_processed("assert_is_constructor_instance(\"<example>\",<example>) should fail", function(_test) {
+            assert_is_constructor_instance("DogfoodCtorExample", DogfoodCtorExample);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be DogfoodCtorExample, but got string", string_starts_with);
+    }
 }

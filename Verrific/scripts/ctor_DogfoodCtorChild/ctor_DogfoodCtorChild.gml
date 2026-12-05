@@ -1,0 +1,1 @@
+function DogfoodCtorChild() : DogfoodCtorParent() constructor { }
