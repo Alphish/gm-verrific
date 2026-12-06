@@ -56,6 +56,7 @@
     {"id":{"name":"ctor_DogfoodCtorExample","path":"scripts/ctor_DogfoodCtorExample/ctor_DogfoodCtorExample.yy",},},
     {"id":{"name":"ctor_DogfoodCtorParent","path":"scripts/ctor_DogfoodCtorParent/ctor_DogfoodCtorParent.yy",},},
     {"id":{"name":"ctor_DogfoodDiscoverySuite","path":"scripts/ctor_DogfoodDiscoverySuite/ctor_DogfoodDiscoverySuite.yy",},},
+    {"id":{"name":"ctor_DogfoodMatchAssertionsSuite","path":"scripts/ctor_DogfoodMatchAssertionsSuite/ctor_DogfoodMatchAssertionsSuite.yy",},},
     {"id":{"name":"ctor_DogfoodResultValidator","path":"scripts/ctor_DogfoodResultValidator/ctor_DogfoodResultValidator.yy",},},
     {"id":{"name":"ctor_DogfoodSession","path":"scripts/ctor_DogfoodSession/ctor_DogfoodSession.yy",},},
     {"id":{"name":"ctor_DogfoodSessionProcessor","path":"scripts/ctor_DogfoodSessionProcessor/ctor_DogfoodSessionProcessor.yy",},},
