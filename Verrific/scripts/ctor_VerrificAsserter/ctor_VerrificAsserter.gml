@@ -304,6 +304,36 @@ function VerrificAsserter() constructor {
             or record_value_failure(_run, _onfailure, _failargs, _value, $"a {_type} handle");
     }
     
+    /// @desc Asserts that the given value is a string.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_string = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_string(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "a string");
+    }
+    
+    /// @desc Asserts that the given value is an array.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_array = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_array(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "an array");
+    }
+    
+    /// @desc Asserts that the given value is a struct.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_struct = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_struct(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "a struct");
+    }
+    
     #endregion
     
     // ------------

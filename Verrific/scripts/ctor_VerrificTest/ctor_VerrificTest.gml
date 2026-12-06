@@ -260,6 +260,33 @@ function VerrificTest() constructor {
         return asserter.assert_is_handle_of(run, _value, _type, _onfailure, _failargs);
     }
     
+    /// @desc Asserts that the given value is a string.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_string = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_string(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is an array.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_array = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_array(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is a struct.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_struct = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_struct(run, _value, _onfailure, _failargs);
+    }
+    
     #endregion
     
     // ----------------
