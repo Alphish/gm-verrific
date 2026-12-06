@@ -353,6 +353,18 @@ function VerrificAsserter() constructor {
         return verify_that(_run, _actual == _expected) or record_equality_failure(_run, _onfailure, _failargs, _actual, _expected);
     }
     
+    /// @desc Asserts that a received value strictly equals the expected value, including its typeof.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} actual                   The received value to compare.
+    /// @arg {Any} expected                 The expected value.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_equal_strict = function(_run, _actual, _expected, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, _actual == _expected && typeof(_actual) == typeof(_expected))
+            or record_failure(_run, _onfailure ?? "Expected the value to be {3} {2}, but got {1} {0} instead.", _failargs ?? typed_value_pair, _actual, _expected);
+    }
+    
     #endregion
 }
 

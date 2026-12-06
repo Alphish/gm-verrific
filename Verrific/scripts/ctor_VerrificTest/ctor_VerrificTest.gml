@@ -305,5 +305,15 @@ function VerrificTest() constructor {
         return asserter.assert_equal(run, _actual, _expected, _onfailure, _failargs);
     }
     
+    /// @desc Asserts that a received value strictly equals the expected value, including its typeof.
+    /// @arg {Any} actual                   The received value to compare.
+    /// @arg {Any} expected                 The expected value.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_equal_strict = function(_actual, _expected, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_equal_strict(run, _actual, _expected, _onfailure, _failargs);
+    }
+    
     #endregion
 }
