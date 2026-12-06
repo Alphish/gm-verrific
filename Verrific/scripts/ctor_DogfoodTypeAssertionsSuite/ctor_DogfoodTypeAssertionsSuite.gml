@@ -254,4 +254,86 @@ function DogfoodTypeAssertionsSuite(_title) : DogfoodTestSuite(_title) construct
             assert_is_handle_of("ref sprite 123", "sprite");
         }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be a sprite handle, but got string ref sprite 123 instead.");
     }
+    
+    // ----------------
+    // assert_is_string
+    // ----------------
+    
+    with (create_suite("assert_is_string tests")) {
+        when_case_processed("assert_is_string(\"\") should pass", function(_test) {
+            assert_is_string("");
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_string(\"Lorem\") should pass", function(_test) {
+            assert_is_string("Lorem");
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_string(0) should fail", function(_test) {
+            assert_is_string(0);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be a string, but got number 0 instead.");
+    }
+    
+    // ---------------
+    // assert_is_array
+    // ---------------
+    
+    with (create_suite("assert_is_array tests")) {
+        when_case_processed("assert_is_array([]) should pass", function(_test) {
+            assert_is_array([]);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_array([1, 2, 3]) should pass", function(_test) {
+            assert_is_array([1, 2, 3]);
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_array(0) should fail", function(_test) {
+            assert_is_array(0);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be an array, but got number 0 instead.");
+        
+        when_case_processed("assert_is_array(\"array\") should fail", function(_test) {
+            assert_is_array("array");
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be an array, but got string array instead.");
+        
+        when_case_processed("assert_is_array({}) should fail", function(_test) {
+            assert_is_array({});
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be an array, but got struct", string_starts_with);
+    }
+    
+    // ----------------
+    // assert_is_struct
+    // ----------------
+    
+    with (create_suite("assert_is_struct tests")) {
+        when_case_processed("assert_is_struct({}) should pass", function(_test) {
+            assert_is_struct({});
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_struct({ lorem: 12, ipsum: 34 }) should pass", function(_test) {
+            assert_is_struct({ lorem: 12, ipsum: 34 });
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_struct(new DogfoodCtorExample()) should pass", function(_test) {
+            assert_is_struct(new DogfoodCtorExample());
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_struct(static_get(DogfoodCtorExample)) should pass", function(_test) {
+            assert_is_struct(static_get(DogfoodCtorExample));
+        }).then_expect_status(VerrificStatus.Passed).then_expect_no_failure();
+        
+        when_case_processed("assert_is_struct(0) should fail", function(_test) {
+            assert_is_struct(0);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be a struct, but got number 0 instead.");
+        
+        when_case_processed("assert_is_struct(\"struct\") should fail", function(_test) {
+            assert_is_struct("struct");
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be a struct, but got string struct instead.");
+        
+        when_case_processed("assert_is_struct([]) should fail", function(_test) {
+            assert_is_struct([]);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be a struct, but got array", string_starts_with);
+        
+        when_case_processed("assert_is_struct(DogfoodCtorExample) should fail", function(_test) {
+            assert_is_struct(DogfoodCtorExample);
+        }).then_expect_status(VerrificStatus.Failed).then_expect_failure("Expected the value to be a struct, but got ref ref script DogfoodCtorExample instead.");
+    }
 }
