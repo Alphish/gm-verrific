@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"ctor_DogfoodSessionProcessor",
   "parent":{
-    "name":"Setup",
-    "path":"folders/Dogfooding/Setup.yy",
+    "name":"_Setup",
+    "path":"folders/Dogfooding/_Setup.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

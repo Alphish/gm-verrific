@@ -81,5 +81,4 @@ function DogfoodBasicsSuite(_title) : DogfoodTestSuite(_title) constructor {
             assert_that(42 + "apples" == "42 apples");
         }).then_expect_status(VerrificStatus.Crashed).then_expect_no_failure().then_expect_error_message("unable to convert string \"apples\" to int64");
     }
-    
 }
