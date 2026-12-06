@@ -214,6 +214,52 @@ function VerrificTest() constructor {
         return asserter.assert_is_object_instance(run, _value, _object, _onfailure, _failargs);
     }
     
+    /// @desc Asserts that the given value is a boolean.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_bool = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_bool(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is a real number.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_real = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_real(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is numeric.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_numeric = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_numeric(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is a handle.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_handle = function(_value, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_handle(run, _value, _onfailure, _failargs);
+    }
+    
+    /// @desc Asserts that the given value is a handle of the given type.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {String} type                  The expected handle type.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_handle_of = function(_value, _type, _onfailure = undefined, _failargs = undefined) {
+        return asserter.assert_is_handle_of(run, _value, _type, _onfailure, _failargs);
+    }
+    
     #endregion
     
     // ----------------

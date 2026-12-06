@@ -252,6 +252,58 @@ function VerrificAsserter() constructor {
         return verify_that(_run, _check) or record_value_failure(_run, _onfailure, _failargs ?? instanced_value_pair, _value, object_get_name(_object));
     }
     
+    /// @desc Asserts that the given value is a boolean.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_bool = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_bool(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "a boolean");
+    }
+    
+    /// @desc Asserts that the given value is a real number.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_real = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_real(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "a real number");
+    }
+    
+    /// @desc Asserts that the given value is numeric.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_numeric = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_numeric(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "numeric");
+    }
+    
+    /// @desc Asserts that the given value is a handle.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_handle = function(_run, _value, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_handle(_value)) or record_value_failure(_run, _onfailure, _failargs, _value, "a handle");
+    }
+    
+    /// @desc Asserts that the given value is a handle of the given type.
+    /// @arg {Struct.VerrificTestRun} run   The run to perform the assertion on.
+    /// @arg {Any} value                    The value to check.
+    /// @arg {String} type                  The expected handle type.
+    /// @arg {Any,Function} [onfailure]     The failure/generator to use when the assertion fails.
+    /// @arg {Any} [failargs]               Arguments to generate the failure with, if any.
+    /// @returns {Bool}
+    static assert_is_handle_of = function(_run, _value, _type, _onfailure = undefined, _failargs = undefined) {
+        return verify_that(_run, is_handle(_value) && string_starts_with(string(_value), $"ref {_type} "))
+            or record_value_failure(_run, _onfailure, _failargs, _value, $"a {_type} handle");
+    }
+    
     #endregion
     
     // ------------
