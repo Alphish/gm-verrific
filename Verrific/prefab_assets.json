@@ -1,0 +1,129 @@
+{
+  "Version": "1.0",
+  "assets": [
+    {
+      "export": 1,
+      "name": "ctor_VerrificCallbackTestCase"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestCase"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificFact"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestMethod"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestMethodSuite"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestSuite"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestDiscoverer"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestItem"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestNode"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestTree"
+    },
+    {
+      "export": 2,
+      "name": "ctrl_VerrificSimpleRunner"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificSessionHandler"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificSessionLogHandler"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificSessionProcessor"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificSessionSimpleProcessor"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificSessionSelector"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificSessionTreeSelector"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificLogMessage"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestSession"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestAlgorithm"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestCallbackAlgorithm"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificAsserter"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestInstantRun"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTestRun"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificStatus"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificTest"
+    },
+    {
+      "export": 2,
+      "name": "fnt_VerrificLog"
+    },
+    {
+      "export": 2,
+      "name": "spr_VerrificLogView"
+    },
+    {
+      "export": 2,
+      "name": "ui_VerrificLogView"
+    },
+    {
+      "export": 1,
+      "name": "ctor_VerrificException"
+    },
+    {
+      "export": 1,
+      "name": "utils_VerrificUtils"
+    }
+  ]
+}
