@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"ctor_VerrificDemoSession",
   "parent":{
-    "name":"Demo",
-    "path":"folders/Demo.yy",
+    "name":"_Demo",
+    "path":"folders/_Demo.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

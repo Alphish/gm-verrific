@@ -11,7 +11,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"View",
-    "path":"folders/_Packages/Alphish/Verrific/View.yy",
+    "path":"folders/View.yy",
   },
   "parentObjectId":null,
   "persistent":false,

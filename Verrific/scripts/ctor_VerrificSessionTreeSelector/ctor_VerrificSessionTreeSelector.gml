@@ -1,3 +1,5 @@
+#export VerrificSessionTreeSelector
+
 /// @desc A session test selector adding all tests in a tree for processing.
 /// @arg {Struct.VerrificTestTree} tree     The test tree to process.
 function VerrificSessionTreeSelector(_tree) : VerrificSessionSelector() constructor {

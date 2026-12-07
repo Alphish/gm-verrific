@@ -1,3 +1,5 @@
+#export VerrificTestMethodSuite
+
 /// @desc A test suite covering test methods for the given test type.
 /// @arg {Function} type            The test type constructor.
 /// @arg {String} [subject]         The test subject description.

@@ -1,3 +1,5 @@
+#export VerrificTestSession
+
 /// @desc The test session for processing all or some of tests.
 function VerrificTestSession() constructor {
     /// @ignore

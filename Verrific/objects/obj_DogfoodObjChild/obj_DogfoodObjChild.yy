@@ -7,7 +7,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"_Types",
-    "path":"folders/Dogfooding/_Types.yy",
+    "path":"folders/_Tests/_Types.yy",
   },
   "parentObjectId":{
     "name":"obj_DogfoodObjParent",

@@ -1,3 +1,5 @@
+#export VerrificLogMessage
+
 /// @desc A struct containing the information reported during Verrific test processing.
 /// @arg {Real} indent                          The indent amount of the message.
 /// @arg {String} type                          The type of the message, determining the overall content.

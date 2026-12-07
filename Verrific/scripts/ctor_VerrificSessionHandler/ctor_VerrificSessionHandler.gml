@@ -1,3 +1,5 @@
+#export VerrificSessionHandler
+
 /// @desc A base for receiving and handling test progress.
 function VerrificSessionHandler() constructor {
     /// @desc Handles entering a test suite node.

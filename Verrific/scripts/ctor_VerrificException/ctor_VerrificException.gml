@@ -1,3 +1,5 @@
+#export VerrificException
+
 /// @desc An exception to be thrown due to invalid Verrific usage.
 /// @arg {String} code              The code of the exception to differentiate between different exception causes.
 /// @arg {String} description       A detailed description explaining the exception.

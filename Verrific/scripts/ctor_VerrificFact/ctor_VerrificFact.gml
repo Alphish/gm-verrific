@@ -1,3 +1,5 @@
+#export VerrificFact
+
 /// @desc A test method information for a simple function call.
 /// @arg {Function} callback        The callback to use as the test method.
 function VerrificFact(_callback = undefined) : VerrificTestMethod(_callback) constructor {

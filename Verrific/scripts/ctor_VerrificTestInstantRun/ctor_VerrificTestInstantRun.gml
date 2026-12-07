@@ -1,3 +1,5 @@
+#export VerrificTestInstantRun
+
 /// @desc A simple test run executing its test in a single step.
 /// @arg {Struct.VerrificTestNode} node     The test node the run has been made for.
 /// @arg {Struct.VerrificTestCase} case     The test case being verified.

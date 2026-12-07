@@ -6,7 +6,7 @@
   "name":"ctor_DogfoodSessionProcessor",
   "parent":{
     "name":"_Setup",
-    "path":"folders/Dogfooding/_Setup.yy",
+    "path":"folders/_Tests/_Setup.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

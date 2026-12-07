@@ -1,3 +1,5 @@
+#export VerrificTest
+
 /// @desc A test instance executing the test logic.
 function VerrificTest() constructor {
     /// @desc Names the test subject used in test method descriptions.

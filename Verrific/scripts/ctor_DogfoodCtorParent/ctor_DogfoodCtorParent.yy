@@ -6,7 +6,7 @@
   "name":"ctor_DogfoodCtorParent",
   "parent":{
     "name":"_Types",
-    "path":"folders/Dogfooding/_Types.yy",
+    "path":"folders/_Tests/_Types.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

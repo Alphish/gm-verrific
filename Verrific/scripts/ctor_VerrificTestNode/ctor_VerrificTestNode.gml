@@ -1,3 +1,5 @@
+#export VerrificTestNode
+
 /// @desc A test tree node corresponding to the given test item.
 /// @arg {Struct.VerrificTestItem} item     The test item the node represents.
 function VerrificTestNode(_item) constructor {

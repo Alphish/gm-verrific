@@ -6,7 +6,7 @@
   "name":"ctor_VerrificAsserter",
   "parent":{
     "name":"Assertions",
-    "path":"folders/_Packages/Alphish/Verrific/Testing/Assertions.yy",
+    "path":"folders/Testing/Assertions.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

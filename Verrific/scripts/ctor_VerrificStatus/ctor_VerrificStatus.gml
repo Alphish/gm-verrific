@@ -1,3 +1,5 @@
+#export VerrificStatus
+
 /// @desc A test status information.
 /// @arg {String} code          The code character associated with the status.
 /// @arg {String} title         The title of the status.

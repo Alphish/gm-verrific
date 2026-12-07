@@ -1,3 +1,5 @@
+#export VerrificTestTree
+
 /// @desc A test tree, exposing all the test suites and cases originating from a root test item.
 function VerrificTestTree() constructor {
     /// @desc The root test node.

@@ -1,3 +1,5 @@
+#export VerrificCallbackTestCase
+
 /// @desc A test case using a callback as the test execution logic.
 /// @arg {String} title         The title of the test case.
 /// @arg {Function} callback    The callback to execute in the test.

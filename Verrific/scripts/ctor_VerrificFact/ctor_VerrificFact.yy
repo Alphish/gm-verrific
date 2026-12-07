@@ -6,7 +6,7 @@
   "name":"ctor_VerrificFact",
   "parent":{
     "name":"Methods",
-    "path":"folders/_Packages/Alphish/Verrific/Definitions/Methods.yy",
+    "path":"folders/Definitions/Methods.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

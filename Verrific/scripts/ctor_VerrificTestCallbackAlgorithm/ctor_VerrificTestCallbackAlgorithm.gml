@@ -1,3 +1,5 @@
+#export VerrificTestCallbackAlgorithm
+
 /// @desc A test algorithm based on a simple callback execution.
 /// @arg {Function} callback        The callback to execute in the test.
 /// @arg {Any} [context]            The context the callback will be executed from; test instance by default.
