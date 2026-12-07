@@ -1,3 +1,5 @@
+#export VerrificSessionProcessor
+
 /// @desc A base class for processing a given test session.
 /// @arg {Struct.VerrificTestSession} session       The session to be processed.
 function VerrificSessionProcessor(_session) constructor {

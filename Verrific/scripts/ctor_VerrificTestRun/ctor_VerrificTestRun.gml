@@ -1,3 +1,5 @@
+#export VerrificTestRun
+
 /// @desc A test run managing the test execution and reporting the results.
 /// @arg {Struct.VerrificTestNode} node     The test node the run has been made for.
 /// @arg {Struct.VerrificTestCase} case     The test case being verified.

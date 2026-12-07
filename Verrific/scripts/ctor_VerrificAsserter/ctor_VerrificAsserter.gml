@@ -1,3 +1,5 @@
+#export VerrificAsserter
+
 /// @desc The utility providing common assertion methods.
 function VerrificAsserter() constructor {
     // -------

@@ -1,3 +1,5 @@
+#export VerrificTestCase
+
 /// @desc A test case to potentially execute.
 /// @arg {String} title     The title of the test case.
 function VerrificTestCase(_title) : VerrificTestItem(_title) constructor {

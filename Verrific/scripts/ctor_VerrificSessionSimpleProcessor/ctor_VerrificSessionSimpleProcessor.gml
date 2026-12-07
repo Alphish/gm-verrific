@@ -1,3 +1,5 @@
+#export VerrificSessionSimpleProcessor
+
 /// @desc A simple test session processor, running tests in order.
 /// @arg {Struct.VerrificTestSession} session       The session whose tests should be processed.
 function VerrificSessionSimpleProcessor(_session) : VerrificSessionProcessor(_session) constructor {

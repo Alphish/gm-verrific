@@ -1,3 +1,5 @@
+#export VerrificSessionLogHandler
+
 /// @desc The session handler logging messages into its given logger.
 function VerrificSessionLogHandler() : VerrificSessionHandler() constructor {
     /// @ignore

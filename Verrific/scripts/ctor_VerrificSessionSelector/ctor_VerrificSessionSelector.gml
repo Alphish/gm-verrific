@@ -1,3 +1,5 @@
+#export VerrificSessionSelector
+
 /// @desc A base constructor for selecting tests to be run in the given session.
 function VerrificSessionSelector() constructor {
     /// @desc Indicates whether the list of test nodes to process has been produced.

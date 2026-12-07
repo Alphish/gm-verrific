@@ -1,3 +1,5 @@
+#export VerrificTestAlgorithm
+
 /// @desc A test algorithm determining how the test should be executed, by providing the execution method.
 function VerrificTestAlgorithm() constructor {
     /// @desc Prepares resources to be used by the test.

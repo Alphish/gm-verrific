@@ -1,3 +1,5 @@
+#export VerrificUtils
+
 /// @desc A set of utilities used in Verrific; access its methods via 'VerrificUtils.method_name(...)'.
 function VerrificUtils() {
     /// @desc Creates or passes an instance from the given source, optionally ensuring a specific constructor type.

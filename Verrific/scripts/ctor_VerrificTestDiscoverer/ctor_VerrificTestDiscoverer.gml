@@ -1,3 +1,5 @@
+#export VerrificTestDiscoverer
+
 /// @desc Builds a test tree from the given root item; if it's a test suite, creates a tree of all its nested suites and test cases.
 /// @arg {Struct.VerrificTestItem} root        The root test item (suite or case).
 function VerrificTestDiscoverer(_root) constructor {
