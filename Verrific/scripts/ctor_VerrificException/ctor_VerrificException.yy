@@ -6,7 +6,7 @@
   "name":"ctor_VerrificException",
   "parent":{
     "name":"Verrific",
-    "path":"folders/_Packages/Alphish/Verrific.yy",
+    "path":"Verrific.yyp",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

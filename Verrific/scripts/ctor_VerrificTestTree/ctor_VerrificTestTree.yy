@@ -6,7 +6,7 @@
   "name":"ctor_VerrificTestTree",
   "parent":{
     "name":"Definitions",
-    "path":"folders/_Packages/Alphish/Verrific/Definitions.yy",
+    "path":"folders/Definitions.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

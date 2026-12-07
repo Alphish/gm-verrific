@@ -6,7 +6,7 @@
   "name":"ctor_VerrificStatus",
   "parent":{
     "name":"Testing",
-    "path":"folders/_Packages/Alphish/Verrific/Testing.yy",
+    "path":"folders/Testing.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -6,7 +6,7 @@
   "name":"ctor_VerrificSessionSelector",
   "parent":{
     "name":"Selection",
-    "path":"folders/_Packages/Alphish/Verrific/Sessions/Selection.yy",
+    "path":"folders/Sessions/Selection.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

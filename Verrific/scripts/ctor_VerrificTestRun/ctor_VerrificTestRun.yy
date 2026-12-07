@@ -6,7 +6,7 @@
   "name":"ctor_VerrificTestRun",
   "parent":{
     "name":"Runs",
-    "path":"folders/_Packages/Alphish/Verrific/Testing/Runs.yy",
+    "path":"folders/Testing/Runs.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

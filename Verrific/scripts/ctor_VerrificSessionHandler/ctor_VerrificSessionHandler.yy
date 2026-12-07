@@ -6,7 +6,7 @@
   "name":"ctor_VerrificSessionHandler",
   "parent":{
     "name":"Handling",
-    "path":"folders/_Packages/Alphish/Verrific/Sessions/Handling.yy",
+    "path":"folders/Sessions/Handling.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

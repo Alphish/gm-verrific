@@ -6,7 +6,7 @@
   "name":"ctor_DogfoodDiscoverySuite",
   "parent":{
     "name":"Discovery",
-    "path":"folders/Dogfooding/Discovery.yy",
+    "path":"folders/_Tests/Discovery.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

@@ -5,8 +5,8 @@
   "isDnD":false,
   "name":"ctor_DogfoodBasicsSuite",
   "parent":{
-    "name":"Dogfooding",
-    "path":"folders/Dogfooding.yy",
+    "name":"_Tests",
+    "path":"folders/_Tests.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

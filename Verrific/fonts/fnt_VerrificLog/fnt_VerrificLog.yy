@@ -120,7 +120,7 @@
   "name":"fnt_VerrificLog",
   "parent":{
     "name":"View",
-    "path":"folders/_Packages/Alphish/Verrific/View.yy",
+    "path":"folders/View.yy",
   },
   "pointRounding":0,
   "ranges":[

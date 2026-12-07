@@ -6,7 +6,7 @@
   "name":"ctor_VerrificLogMessage",
   "parent":{
     "name":"Sessions",
-    "path":"folders/_Packages/Alphish/Verrific/Sessions.yy",
+    "path":"folders/Sessions.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

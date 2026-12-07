@@ -6,7 +6,7 @@
   "name":"ctor_VerrificSessionSimpleProcessor",
   "parent":{
     "name":"Processing",
-    "path":"folders/_Packages/Alphish/Verrific/Sessions/Processing.yy",
+    "path":"folders/Sessions/Processing.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

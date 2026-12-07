@@ -6,7 +6,7 @@
   "name":"ctor_VerrificTestCase",
   "parent":{
     "name":"Cases",
-    "path":"folders/_Packages/Alphish/Verrific/Definitions/Cases.yy",
+    "path":"folders/Definitions/Cases.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

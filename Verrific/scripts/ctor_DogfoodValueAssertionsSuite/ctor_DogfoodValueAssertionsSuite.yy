@@ -6,7 +6,7 @@
   "name":"ctor_DogfoodValueAssertionsSuite",
   "parent":{
     "name":"Assertions",
-    "path":"folders/Dogfooding/Assertions.yy",
+    "path":"folders/_Tests/Assertions.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

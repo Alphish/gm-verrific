@@ -45,7 +45,7 @@
   "origin":0,
   "parent":{
     "name":"View",
-    "path":"folders/_Packages/Alphish/Verrific/View.yy",
+    "path":"folders/View.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

@@ -10,7 +10,7 @@
   "overriddenProperties":[],
   "parent":{
     "name":"Runtime",
-    "path":"folders/_Packages/Alphish/Verrific/Runtime.yy",
+    "path":"folders/Runtime.yy",
   },
   "parentObjectId":null,
   "persistent":false,

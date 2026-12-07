@@ -6,7 +6,7 @@
   "name":"ctor_VerrificTestMethodSuite",
   "parent":{
     "name":"Suites",
-    "path":"folders/_Packages/Alphish/Verrific/Definitions/Suites.yy",
+    "path":"folders/Definitions/Suites.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",

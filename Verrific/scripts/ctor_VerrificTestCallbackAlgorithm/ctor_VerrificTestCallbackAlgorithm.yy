@@ -6,7 +6,7 @@
   "name":"ctor_VerrificTestCallbackAlgorithm",
   "parent":{
     "name":"Algorithms",
-    "path":"folders/_Packages/Alphish/Verrific/Testing/Algorithms.yy",
+    "path":"folders/Testing/Algorithms.yy",
   },
   "resourceType":"GMScript",
   "resourceVersion":"2.0",
